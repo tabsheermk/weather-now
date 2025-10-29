@@ -2,6 +2,7 @@ import { useState } from "react";
 import SearchBar from "./components/SearchBar";
 import WeatherCard from "./components/WeatherCard";
 import { useWeather } from "./hooks/useWeather";
+import { getBackgroundClass } from "./utils/weatherBackground";
 
 export default function App() {
   const [location, setLocation] = useState(""); // string city or {latitude, longitude}
@@ -36,9 +37,14 @@ export default function App() {
     setLocation(city);
   }
 
+  const bgClass =
+    weather && weather.weathercode !== undefined
+      ? getBackgroundClass(weather.weathercode)
+      : "bg-blue-50"; // default background
+
   return (
-    <div className="min-h-screen bg-blue-50 py-10 px-4">
-      <h1 className="text-center text-3xl font-bold mb-8">Weather App</h1>
+    <div className={`min-h-screen ${bgClass} py-10 px-4`}>
+      <h1 className="text-center text-3xl font-bold mb-8">Weather Now</h1>
       <div className="max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-4">
         <SearchBar onCitySelect={handleCitySelect} />
         <button

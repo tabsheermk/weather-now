@@ -1,3 +1,5 @@
+import { getWeatherIcon } from "../utils/weatherIcons";
+
 function toFahrenheit(celsius) {
   return Math.round((celsius * 9) / 5 + 32);
 }
@@ -23,10 +25,12 @@ export default function WeatherCard({ weather, loading, error, units }) {
 
   const temp =
     units === "C" ? weather.temperature : toFahrenheit(weather.temperature);
+  const icon = getWeatherIcon(weather.weathercode);
 
   return (
     <div className="max-w-md mx-auto bg-white rounded shadow p-6 mt-6 text-center">
       <h2 className="text-2xl font-semibold mb-2">{weather.city}</h2>
+      <div className="text-9xl mb-2">{icon}</div>
       <div className="text-6xl font-bold mb-2">
         {temp}°{units}
       </div>
