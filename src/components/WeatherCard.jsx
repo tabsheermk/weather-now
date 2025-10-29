@@ -1,4 +1,8 @@
-export default function WeatherCard({ weather, loading, error }) {
+function toFahrenheit(celsius) {
+  return Math.round((celsius * 9) / 5 + 32);
+}
+
+export default function WeatherCard({ weather, loading, error, units }) {
   if (loading) {
     return (
       <div className="max-w-md mx-auto py-8 text-center text-gray-500 animate-pulse">
@@ -17,10 +21,15 @@ export default function WeatherCard({ weather, loading, error }) {
 
   if (!weather) return null;
 
+  const temp =
+    units === "C" ? weather.temperature : toFahrenheit(weather.temperature);
+
   return (
     <div className="max-w-md mx-auto bg-white rounded shadow p-6 mt-6 text-center">
       <h2 className="text-2xl font-semibold mb-2">{weather.city}</h2>
-      <div className="text-6xl font-bold mb-2">{weather.temperature}°C</div>
+      <div className="text-6xl font-bold mb-2">
+        {temp}°{units}
+      </div>
       <div className="text-gray-700 mb-1">
         Wind Speed: {weather.windspeed} km/h
       </div>

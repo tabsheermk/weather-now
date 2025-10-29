@@ -4,14 +4,66 @@ import WeatherCard from "./components/WeatherCard";
 import { useWeather } from "./hooks/useWeather";
 
 export default function App() {
-  const [selectedCity, setSelectedCity] = useState("");
-  const { weather, loading, error } = useWeather(selectedCity);
+  const [location, setLocation] = useState(""); // string city or {latitude, longitude}
+  const { weather, loading, error } = useWeather(location);
+  const [units, setUnits] = useState("C");
+
+  function toggleUnits() {
+    setUnits((prev) => (prev === "C" ? "F" : "C"));
+  }
+
+  // Get current location coordinates from browser API
+  function handleCurrentLocation() {
+    if (!navigator.geolocation) {
+      alert("Geolocation is not supported by your browser");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocation({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        });
+      },
+      () => {
+        alert("Unable to retrieve your location");
+      }
+    );
+  }
+
+  function handleCitySelect(city) {
+    setLocation(city);
+  }
 
   return (
     <div className="min-h-screen bg-blue-50 py-10 px-4">
       <h1 className="text-center text-3xl font-bold mb-8">Weather App</h1>
-      <SearchBar onCitySelect={setSelectedCity} />
-      <WeatherCard weather={weather} loading={loading} error={error} />
+      <div className="max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-4">
+        <SearchBar onCitySelect={handleCitySelect} />
+        <button
+          onClick={handleCurrentLocation}
+          className="flex-shrink-0 px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+          aria-label="Use current location"
+          title="Find weather for your current location"
+        >
+          📍 Use My Location
+        </button>
+        <button
+          onClick={toggleUnits}
+          className="px-4 py-2 rounded bg-indigo-600 text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
+          aria-label="Toggle temperature units"
+          title="Switch °C / °F"
+        >
+          °{units === "C" ? "F" : "C"}
+        </button>
+      </div>
+      <WeatherCard
+        weather={weather}
+        loading={loading}
+        error={error}
+        units={units}
+      />
     </div>
   );
 }
