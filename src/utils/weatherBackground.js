@@ -16,7 +16,7 @@ export function getBackgroundClass(code) {
     return "bg-gradient-to-br from-[#e0eafc] via-[#cfdbf0] to-[#e5eaf0] text-gray-700";
   if ([95, 96, 99].includes(code))
     // Thunderstorm
-    return "bg-gradient-to-r from-[#2c3e50] via-[#4ca1af] to-[#2c3e50] text-white";
+    return "bg-gradient-to-r from-[#2c3e50] via-[#4ca1af] to-[#2c3e50] text-gray-700";
   // Default soft dusk
-  return "bg-gradient-to-br from-[#667eea] via-[#764ba2] to-[#6b46c1] text-white";
+  return "bg-gradient-to-br from-[#667eea] via-[#764ba2] to-[#6b46c1] text-gray-700";
 }

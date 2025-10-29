@@ -7,8 +7,14 @@ function toFahrenheit(celsius) {
 export default function WeatherCard({ weather, loading, error, units }) {
   if (loading) {
     return (
-      <div className="max-w-md mx-auto py-8 text-center text-gray-500 animate-pulse">
-        Loading...
+      <div className="max-w-md mx-auto py-8 px-6 bg-white rounded shadow animate-pulse">
+        <div className="h-10 bg-gray-300 rounded mb-6 w-3/4 mx-auto"></div>
+        <div className="h-24 bg-gray-300 rounded mb-4 mx-auto w-1/2"></div>
+        <div className="flex justify-around">
+          <div className="h-6 w-20 bg-gray-300 rounded"></div>
+          <div className="h-6 w-20 bg-gray-300 rounded"></div>
+          <div className="h-6 w-20 bg-gray-300 rounded"></div>
+        </div>
       </div>
     );
   }

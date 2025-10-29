@@ -3,10 +3,11 @@ import SearchBar from "./components/SearchBar";
 import WeatherCard from "./components/WeatherCard";
 import { useWeather } from "./hooks/useWeather";
 import { getBackgroundClass } from "./utils/weatherBackground";
+import ForecastList from "./components/ForecastList";
 
 export default function App() {
   const [location, setLocation] = useState(""); // string city or {latitude, longitude}
-  const { weather, loading, error } = useWeather(location);
+  const { weather, loading, forecast, error } = useWeather(location);
   const [units, setUnits] = useState("C");
 
   function toggleUnits() {
@@ -70,6 +71,7 @@ export default function App() {
         error={error}
         units={units}
       />
+      <ForecastList forecast={forecast} units={units} loading={loading} />
     </div>
   );
 }
