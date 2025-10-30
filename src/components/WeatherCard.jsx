@@ -1,20 +1,32 @@
 import { getWeatherIcon } from "../utils/weatherIcons";
 
+function formatTime(dateTimeStr) {
+  if (!dateTimeStr) return "-";
+  const date = new Date(dateTimeStr);
+  return date.toLocaleTimeString(undefined, {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 function toFahrenheit(celsius) {
   return Math.round((celsius * 9) / 5 + 32);
 }
 
-export default function WeatherCard({ weather, loading, error, units }) {
+export default function WeatherCard({
+  weather,
+  loading,
+  error,
+  units,
+  sunTimes,
+  lastUpdated,
+}) {
   if (loading) {
     return (
       <div className="max-w-md mx-auto py-8 px-6 bg-white rounded shadow animate-pulse">
         <div className="h-10 bg-gray-300 rounded mb-6 w-3/4 mx-auto"></div>
-        <div className="h-24 bg-gray-300 rounded mb-4 mx-auto w-1/2"></div>
-        <div className="flex justify-around">
-          <div className="h-6 w-20 bg-gray-300 rounded"></div>
-          <div className="h-6 w-20 bg-gray-300 rounded"></div>
-          <div className="h-6 w-20 bg-gray-300 rounded"></div>
-        </div>
+        <div className="h-36 bg-gray-300 rounded mb-4 mx-auto w-1/2"></div>
+        <div className="h-20 bg-gray-300 rounded mb-4 mx-auto w-1/3"></div>
       </div>
     );
   }
@@ -46,7 +58,23 @@ export default function WeatherCard({ weather, loading, error, units }) {
       <div className="text-gray-700 mb-1">
         Wind Direction: {weather.winddirection}°
       </div>
-      <div className="text-gray-700">Weather Code: {weather.weathercode}</div>
+
+      {sunTimes && (
+        <div className="mt-4 text-gray-600 text-sm">
+          <div>Sunrise: {formatTime(sunTimes.sunrise)}</div>
+          <div>Sunset: {formatTime(sunTimes.sunset)}</div>
+        </div>
+      )}
+
+      {lastUpdated && (
+        <div className="mt-3 text-gray-500 text-xs italic">
+          Last updated:{" "}
+          {lastUpdated.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          })}
+        </div>
+      )}
     </div>
   );
 }

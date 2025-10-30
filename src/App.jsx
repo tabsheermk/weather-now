@@ -7,7 +7,8 @@ import ForecastList from "./components/ForecastList";
 
 export default function App() {
   const [location, setLocation] = useState(""); // string city or {latitude, longitude}
-  const { weather, loading, forecast, error } = useWeather(location);
+  const { weather, loading, forecast, error, sunTimes, lastUpdated } =
+    useWeather(location);
   const [units, setUnits] = useState("C");
 
   function toggleUnits() {
@@ -70,6 +71,8 @@ export default function App() {
         loading={loading}
         error={error}
         units={units}
+        sunTimes={sunTimes}
+        lastUpdated={lastUpdated}
       />
       <ForecastList forecast={forecast} units={units} loading={loading} />
     </div>

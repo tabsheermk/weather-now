@@ -6,6 +6,8 @@ const weatherAPI = "https://api.open-meteo.com/v1/forecast";
 export function useWeather(location) {
   const [weather, setWeather] = useState(null);
   const [forecast, setForecast] = useState([]);
+  const [sunTimes, setSunTimes] = useState(null);
+  const [lastUpdated, setLastUpdated] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -13,6 +15,8 @@ export function useWeather(location) {
     if (!location) {
       setWeather(null);
       setForecast([]);
+      setSunTimes(null);
+      setLastUpdated(null);
       setError("");
       return;
     }
@@ -42,8 +46,8 @@ export function useWeather(location) {
           throw new Error("Invalid location");
         }
 
-        // Fetch current weather + daily forecast for next 5 days
-        const url = `${weatherAPI}?latitude=${latitude}&longitude=${longitude}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto&forecast_days=5`;
+        // Fetch current weather + daily forecast (includes sunrise, sunset)
+        const url = `${weatherAPI}?latitude=${latitude}&longitude=${longitude}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode,sunrise,sunset&timezone=auto&forecast_days=5`;
         const response = await fetch(url);
         const data = await response.json();
 
@@ -52,20 +56,34 @@ export function useWeather(location) {
           ...data.current_weather,
         });
 
-        // Daily forecast array, merge max temp, min temp, and weather codes
+        // Set daily forecast
         const daily =
           (data.daily?.time || []).map((date, index) => ({
             date,
             maxTemp: data.daily.temperature_2m_max[index],
             minTemp: data.daily.temperature_2m_min[index],
             weatherCode: data.daily.weathercode[index],
+            sunrise: data.daily.sunrise[index],
+            sunset: data.daily.sunset[index],
           })) || [];
 
         setForecast(daily);
+
+        // Set sunrise/sunset for current day if available
+        if (daily.length > 0) {
+          setSunTimes({ sunrise: daily[0].sunrise, sunset: daily[0].sunset });
+        } else {
+          setSunTimes(null);
+        }
+
+        // Set last updated time
+        setLastUpdated(new Date());
       } catch (err) {
         setError(err.message || "Failed to fetch weather");
         setWeather(null);
         setForecast([]);
+        setSunTimes(null);
+        setLastUpdated(null);
       } finally {
         setLoading(false);
       }
@@ -74,5 +92,5 @@ export function useWeather(location) {
     fetchWeather();
   }, [location]);
 
-  return { weather, forecast, loading, error };
+  return { weather, forecast, sunTimes, lastUpdated, loading, error };
 }
